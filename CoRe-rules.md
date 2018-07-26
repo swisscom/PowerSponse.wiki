@@ -3,15 +3,21 @@
 CoRe rules (from **Co**ntainment and **Re**mediation) should be the
 [YARA](https://virustotal.github.io/yara/) or
 [SIGMA](https://github.com/Neo23x0/sigma) equivalent but for targeted cleanup
-of OS artifacts. CoRe should help incident responders to quickly create a
+of OS artifacts. YARA or SIGMA are used for pattern matching and detection 
+when hunting for malware. But there is no definition language for containment 
+and remediation of malware or OS artifacts in general.
+
+CoRe should help incident responders to quickly create a
 cleanup rule which then would be processed by PowerSponse for cleanup of all
 the given indicators and artifacts defined within a rule.
 
-## Why
+The rules are used with the commands `Invoke-PowerSponse -Rule ...` or
+`New-CleanupPackage -RuleFile ...` to execute every action defined within 
+the rule.
 
-YARA or SIGMA are used for pattern matching and detection when hunting for
-malware. But there is no definition language for containment and
-remediation of malware or OS artifacts in general. 
+The [Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.ps1) 
+contains the available commands for using with `Invoke-PowerSponse` and for 
+`New-CleanupPackage` and with each available parameter for each command.
 
 ## Example
 
@@ -86,18 +92,19 @@ PS> Invoke-PowerSponse -ComputerName comp1, comp2 -Rule dridex-201606.json
 Use `Invoke-PowerSponse` to use a CoRe rule for cleanup.
 
 ``` powershell
-Invoke-PowerSponse -Rule infection.core -ComputerName infected-host ...
+Invoke-PowerSponse -Rule infection.json -ComputerName host ...
 ```
 
 ## Rule definition
 
-The CoRe rules are defined as XML or JSON files. The basic structure is as follows:
+The CoRe rules are defined as XML or JSON files.
 
-Root element "PowerSponse", then some **meta information** as child elements
-to the PowerSponse root element (id, name, author, ...), followed by a list of
-actions defined with the **type** field used to search for the
-corresponding function in PowerSponse	and the **parameters** which are passed
-to that function
+The basic structure is as follows:
+1. Root element "PowerSponse"
+1. **meta information** as child elements to the PowerSponse root element (id, name, author, ...)
+1. Followed by a list of actions defined with the **type** field used to search for the
+corresponding function in PowerSponse and the **parameters** which are passed
+to that function.
 
 You can define multiple actions per rule and also multiple rules per file.
 
