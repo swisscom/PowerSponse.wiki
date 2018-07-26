@@ -2,7 +2,7 @@
 
 ## Implemented Cmdlets
 
-Please see [docs](docs/PowerSponse.md) for further information.
+Please see [docs](https://github.com/swisscom/PowerSponse/blob/master/docs/PowerSponse.md) for further information.
 
 ### PowerSponse
 * [x] `Invoke-PowerSponse`
