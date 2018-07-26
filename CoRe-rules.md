@@ -19,6 +19,14 @@ The [Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.
 contains the available commands for using with `Invoke-PowerSponse` and for 
 `New-CleanupPackage` and with each available parameter for each command.
 
+## Usage
+
+Use `Invoke-PowerSponse` to use a CoRe rule for cleanup.
+
+``` powershell
+Invoke-PowerSponse -Rule infection.json -ComputerName host ...
+```
+
 ## Example
 
 Dridex creates some files, injects itself into explorer and adds a scheduled task. Taken from [Detecting and
@@ -85,14 +93,6 @@ Now run `Invoke-PowerSponse` with the defined rule.
 
 ```
 PS> Invoke-PowerSponse -ComputerName comp1, comp2 -Rule dridex-201606.json
-```
-
-## Usage
-
-Use `Invoke-PowerSponse` to use a CoRe rule for cleanup.
-
-``` powershell
-Invoke-PowerSponse -Rule infection.json -ComputerName host ...
 ```
 
 ## Rule definition
