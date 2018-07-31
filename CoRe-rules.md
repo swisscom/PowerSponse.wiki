@@ -21,10 +21,11 @@ contains the available commands for using with `Invoke-PowerSponse` and for
 
 ## Usage
 
-Use `Invoke-PowerSponse` to use a CoRe rule for cleanup.
+Use `Invoke-PowerSponse` or `New-CleanupPackage` to use a CoRe rule for cleanup.
 
 ``` powershell
 Invoke-PowerSponse -Rule infection.json -ComputerName host ...
+New-CleanupPackage -RuleFile infection.json -ComputerName host ...
 ```
 
 ## Example
