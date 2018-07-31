@@ -61,11 +61,11 @@ default action is used (e.g. kill for processes, disable for tasks, ...). See
 				},
 				{
 					"type" : "FileItem",
-					"searchstring" : "%userprofile%\appdata\locallow\*.tmp"
+					"searchstring" : "%userprofile%\\appdata\\locallow\\*.tmp"
 				},
 				{
 					"type" : "TaskItem",
-					"searchstring" : "User_F.*_S.*-\{.{8}-(.{4}-){3}.{12}\}"
+					"searchstring" : "User_F.*_S.*-\\{.{8}-(.{4}-){3}.{12}\\}"
 				},
 				{
 					"type" : "ProcessItem",
