@@ -13,7 +13,7 @@ Please see [docs](https://github.com/swisscom/PowerSponse/blob/master/docs/Power
 * [x] `Import-PowerSponseRepository`
 
 ### Program execution
-* [ ] `Invoke-PsExec`
+* [x] `Invoke-PsExec`
 * [x] `Get-Process`
 * [x] `Start-Process`
 * [x] `Stop-Process`
