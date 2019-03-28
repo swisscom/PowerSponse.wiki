@@ -32,11 +32,11 @@ Please see [docs](https://github.com/swisscom/PowerSponse/blob/master/docs/Power
 * [ ] `Remove-ScheduledTask`
 
 ### Filesystem and Registry
-* [ ] `Find-File`
+* [x] `Find-File`
 * [ ] `Remove-File`
 * [ ] `Move-File`
 * [ ] `Rename-File`
-* [ ] `Find-Directory`
+* [x] `Find-Directory`
 * [ ] `Move-Directory`
 * [ ] `Rename-Directory`
 * [ ] `Remove-Directory`
