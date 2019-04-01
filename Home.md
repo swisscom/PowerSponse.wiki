@@ -33,13 +33,13 @@ Please see [docs](https://github.com/swisscom/PowerSponse/blob/master/docs/Power
 
 ### Filesystem and Registry
 * [x] `Find-File`
-* [ ] `Remove-File`
+* [x] `Remove-File`
 * [ ] `Move-File`
 * [ ] `Rename-File`
 * [x] `Find-Directory`
 * [ ] `Move-Directory`
 * [ ] `Rename-Directory`
-* [ ] `Remove-Directory`
+* [x] `Remove-Directory`
 * [ ] `Add-RegistryKey`
 * [ ] `Remove-RegistryKey`
 * [ ] `Rename-RegistryKey`
