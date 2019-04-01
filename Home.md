@@ -12,7 +12,7 @@ Please see [docs](https://github.com/swisscom/PowerSponse/blob/master/docs/Power
 * [x] `Set-PowerSponseRepository`
 * [x] `Import-PowerSponseRepository`
 
-### Program execution
+### Program execution and persistence
 * [x] `Invoke-PsExec`
 * [x] `Get-Process`
 * [x] `Start-Process`
