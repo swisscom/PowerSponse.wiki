@@ -62,7 +62,7 @@ default action is used (e.g. kill for processes, disable for tasks, ...). See
 				},
 				{
 					"type" : "FileItem",
-					"searchstring" : "%userprofile%\\appdata\\locallow\\*.tmp"
+					"path" : "C:\\users\\*\\appdata\\locallow\\*.tmp"
 				},
 				{
 					"type" : "TaskItem",
