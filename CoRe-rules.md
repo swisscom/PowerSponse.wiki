@@ -1,32 +1,38 @@
 # CoRe rules
 
 CoRe rules (from **Co**ntainment and **Re**mediation) should be the
-[YARA](https://virustotal.github.io/yara/) or
-[SIGMA](https://github.com/Neo23x0/sigma) equivalent but for targeted cleanup
-of OS artifacts. YARA or SIGMA are used for pattern matching and detection 
+[Yara](https://virustotal.github.io/yara/) or
+[Sigma](https://github.com/Neo23x0/sigma) equivalent but for targeted cleanup
+of OS artifacts. Yara or Sigma are used for pattern matching and detection 
 when hunting for malware. But there is no definition language for containment 
 and remediation of malware or OS artifacts in general.
 
 CoRe should help incident responders to quickly create a
 cleanup rule which then would be processed by PowerSponse for cleanup of all
-the given indicators and artifacts defined within a rule.
+the given indicators and artifacts defined within a rule against one or multiple 
+hosts.
 
 The rules are used with the commands `Invoke-PowerSponse -Rule ...` or
 `New-CleanupPackage -RuleFile ...` to execute every action defined within 
-the rule.
-
-The [Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.ps1) 
-contains the available commands for using with `Invoke-PowerSponse` and for 
-`New-CleanupPackage` and with each available parameter for each command.
+the rule either against remote hosts or through a cleanup script which 
+includes every command to use on disconnected hosts.
 
 ## Usage
 
-Use `Invoke-PowerSponse` or `New-CleanupPackage` to use a CoRe rule for cleanup.
+Use [`Invoke-PowerSponse`](https://github.com/swisscom/PowerSponse/blob/master/docs/Invoke-PowerSponse.md) or [`New-CleanupPackage`](https://github.com/swisscom/PowerSponse/blob/master/docs/New-CleanupPackage.md) to use a CoRe rule for cleanup.
 
 ``` powershell
 Invoke-PowerSponse -Rule infection.json -ComputerName host ...
 New-CleanupPackage -RuleFile infection.json -ComputerName host ...
 ```
+
+## Commands used with CoRe rules
+
+* Read the current config with [`Get-PowerSponseRepository`](https://github.com/swisscom/PowerSponse/blob/master/docs/Get-PowerSponseRepository.md)
+* Reload the repository with [`Import-PowerSponseRepository`]( https://github.com/swisscom/PowerSponse/blob/master/docs/Import-PowerSponseRepository.md)
+* Set a new repository for current session with [`Set-PowerSponseRepository`](https://github.com/swisscom/PowerSponse/blob/master/docs/Set-PowerSponseRepository.md)
+* Run the action from a rule against remote hosts with [`Invoke-PowerSponse`](https://github.com/swisscom/PowerSponse/blob/master/docs/Invoke-PowerSponse.md)
+* Build cleanup package used on disconnected hosts with [`New-CleanupPackage`](https://github.com/swisscom/PowerSponse/blob/master/docs/New-CleanupPackage.md)
 
 ## Example
 
@@ -43,8 +49,9 @@ steps for cleanup could be the following:
 > 4. Reboot the PC.
 
 The corresponding CoRe rule looks like this - if you omit the action, then the
-default action is used (e.g. kill for processes, disable for tasks, ...). See
-[Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.ps1) for details.
+default action is used (e.g. kill for processes, disable for tasks, ...). See section `Repository` 
+below or see [Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.ps1) for
+details about available rule actions.
 
 ``` json
 {
@@ -92,8 +99,59 @@ default action is used (e.g. kill for processes, disable for tasks, ...). See
 
 Now run `Invoke-PowerSponse` with the defined rule.
 
-```
+``` powershell
 PS> Invoke-PowerSponse -ComputerName comp1, comp2 -Rule dridex-201606.json
+```
+
+Or make a cleanup package (basically a PowerShell script which includes
+everything to run the cleanup on disconnected hosts and servers.
+
+``` powershell
+PS> New-CleanupPackage -ComputerName comp1, comp2 -Rule dridex-201606.json
+```
+## Repository
+
+The [Repository](https://github.com/swisscom/PowerSponse/blob/master/Repository.ps1) 
+contains the available commands for using with `Invoke-PowerSponse` and for 
+`New-CleanupPackage` and with the available parameter for each command. The 
+repository defines the action names for a CoRe rule.
+
+The repository defines the available actions for each type, 
+the available methods, the parameters which can be used inside a rule
+and default configuration for each.
+
+``` powershell
+$Script:Repository = @{
+
+	ServiceItem = @{
+		DefaultAction = "Disable"
+		DefaultMethod = "WMI"
+		Actions = @("Disable", "Stop", "Start", "Enable")
+		ActionStart = "Start-Service"
+		ActionStop = "Stop-Service"
+		ActionEnable = "Enable-Service"
+		ActionDisable = "Disable-Service"
+		Methods = @("WMI", "External")
+		Parameter = @{
+			Name = "-Name"
+		}
+	}
+...
+	FileItem  = @{
+		DefaultAction = "Remove"
+		DefaultMethod = "WinRM"
+		Actions = @("Find", "Remove")
+		ActionFind = "Find-File"
+		ActionRemove = "Remove-File"
+		Methods = @("WinRM")
+		Parameter = @{
+			Path = "-Path"
+		}
+		ParameterOpt = @{
+			Regex = "-Regex"
+			Recurse = "-Recurse"
+		}
+	}
 ```
 
 ## Rule definition
